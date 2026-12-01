@@ -116,6 +116,19 @@ rules:
   - apiGroups: ["networking.k8s.io"]
     resources: ["ingresses"]
     verbs: ["get", "list", "watch"]
+  # IngressClasses (networking.k8s.io/v1, ámbito de clúster): solo lectura.
+  # Los permisos de edición/borrado están comentados más abajo.
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingressclasses"]
+    verbs: ["get", "list", "watch"]
+  # Gateway API (gateway.networking.k8s.io). Son CRDs: si no están instaladas
+  # en el clúster, estas reglas no tienen efecto y la sección aparece vacía.
+  # Gateways y GatewayClasses (listado/detalle) y HTTPRoutes (rutas asociadas
+  # mostradas en el detalle de cada Gateway): solo lectura. Los permisos de
+  # edición/borrado de Gateways están comentados más abajo.
+  - apiGroups: ["gateway.networking.k8s.io"]
+    resources: ["gateways", "gatewayclasses", "httproutes"]
+    verbs: ["get", "list", "watch"]
   # Almacenamiento.
   - apiGroups: ["storage.k8s.io"]
     resources: ["storageclasses"]
@@ -177,6 +190,19 @@ rules:
   #- apiGroups: ["networking.k8s.io"]
   #  resources: ["ingresses"]
   #  verbs: ["delete"]
+  # IngressClasses (ámbito de clúster): edición del manifiesto YAML desde el
+  # dashboard (update/patch) y borrado. Modificar o borrar una IngressClass
+  # (especialmente la marcada como predeterminada) afecta a TODOS los Ingress
+  # del clúster que la usan y puede dejar aplicaciones sin tráfico de entrada.
+  #- apiGroups: ["networking.k8s.io"]
+  #  resources: ["ingressclasses"]
+  #  verbs: ["update", "patch", "delete"]
+  # Gateways (Gateway API): edición del manifiesto YAML desde el dashboard
+  # (update/patch) y borrado. Modificar o borrar un Gateway corta el tráfico
+  # de todas las rutas (HTTPRoute, GRPCRoute...) asociadas a sus listeners.
+  #- apiGroups: ["gateway.networking.k8s.io"]
+  #  resources: ["gateways"]
+  #  verbs: ["update", "patch", "delete"]
   # HorizontalPodAutoscalers (Helm necesita leerlos y borrarlos).
   #- apiGroups: ["autoscaling"]
   #  resources: ["horizontalpodautoscalers"]

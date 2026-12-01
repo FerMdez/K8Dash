@@ -9,6 +9,20 @@ Cada entrada agrupa los cambios incluidos en una versión (imagen
 `fermdez96/k8dash:<versión>`), enumerando los commits mergeados desde `master`
 hacia la rama de publicación desde la release anterior.
 
+## [1.59.8] - 2026-11-28
+
+- Añadidas configuraciones de permisos de ejemplo para 'IngressClasses' y 'Gateways' en el despliegue en Kubernetes.
+- Mejora en los detalles de cada nodo.
+- Mejoras en límites de texto de tarjetas.
+
+## [1.59.7] - 2026-11-28
+
+- Mejoras visuales en los detalles de información del resto de artefactos, para armonizar diseño con el de las cargas de trabajo.
+
+## [1.59.6] - 2026-11-28
+
+- Mejoras visuales en etiquetas selectoras de subsecciones dentro del detalle de cada workload.
+
 ## [1.59.5] - 2026-11-26
 
 - Añadidos iconos nuevos.
