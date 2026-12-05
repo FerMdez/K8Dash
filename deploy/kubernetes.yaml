@@ -208,6 +208,50 @@ rules:
   #  resources: ["horizontalpodautoscalers"]
   #  verbs: ["get", "list", "watch", "delete"]
   # ---------------------------------------------------------------------------
+  # KEDA — Kubernetes Event-driven Autoscaling (OPCIONAL)
+  # ---------------------------------------------------------------------------
+  # ¿Qué es? KEDA (https://keda.sh) es un proyecto de la CNCF que amplía el
+  # autoescalado nativo de Kubernetes (HPA) para escalar Deployments,
+  # StatefulSets o Jobs en función de EVENTOS externos: longitud de colas
+  # (RabbitMQ, Kafka, SQS, Redis…), consultas de Prometheus, cron, peticiones
+  # HTTP, etc. A diferencia del HPA clásico, permite escalar hasta CERO réplicas
+  # cuando no hay trabajo pendiente. Para ello define sus propios CRDs:
+  #   - ScaledObject: escala un workload existente (KEDA crea y gestiona un HPA
+  #     "keda-hpa-<nombre>" por debajo).
+  #   - ScaledJob: lanza Jobs bajo demanda según el volumen de eventos.
+  #   - TriggerAuthentication / ClusterTriggerAuthentication: credenciales que
+  #     usan los triggers para conectarse a la fuente de eventos.
+  #
+  # ¿Para qué sirve en K8Dash? Si KEDA está instalado en el clúster, el menú
+  # muestra la sub-sección "KEDA (Event-driven)" bajo "HPA (Autoscalers)", donde
+  # se listan los ScaledObjects y ScaledJobs con sus triggers, réplicas, estado
+  # (Ready/Active/Paused/Fallback), condiciones y eventos. Si KEDA NO está
+  # instalado, la sección no aparece y estas reglas no tienen ningún efecto.
+  #
+  # Descomenta el primer bloque para la vista en modo SOLO LECTURA (incluye las
+  # TriggerAuthentications para poder consultarlas). Descomenta además el
+  # segundo para poder, desde el dashboard: pausar/reanudar el autoescalado
+  # (anotación autoscaling.keda.sh/paused, verbo "patch"), editar el YAML
+  # ("update"/"patch") y eliminar ScaledObjects/ScaledJobs ("delete").
+  #
+  # ⚠️ Pausar o borrar un ScaledObject deja el workload con las réplicas que
+  # tuviera en ese momento (o a 0 si estaba escalado a cero), y borrar un
+  # ScaledJob detiene la creación de Jobs: hazlo solo con usuarios de confianza.
+  # NOTA: las réplicas actuales/deseadas se obtienen del HPA que crea KEDA, por
+  # lo que para verlas en la tabla también se necesita poder leer
+  # "horizontalpodautoscalers" (bloque de "autoscaling" justo encima). Sin ese
+  # permiso la vista funciona igual, pero la columna "Réplicas" mostrará "—".
+  #- apiGroups: ["keda.sh"]
+  #  resources:
+  #    - scaledobjects
+  #    - scaledjobs
+  #    - triggerauthentications
+  #    - clustertriggerauthentications
+  #  verbs: ["get", "list", "watch"]
+  #- apiGroups: ["keda.sh"]
+  #  resources: ["scaledobjects", "scaledjobs"]
+  #  verbs: ["update", "patch", "delete"]
+  # ---------------------------------------------------------------------------
   # Métricas (metrics-server).
   - apiGroups: ["metrics.k8s.io"]
     resources: ["nodes", "pods"]

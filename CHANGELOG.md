@@ -9,6 +9,10 @@ Cada entrada agrupa los cambios incluidos en una versión (imagen
 `fermdez96/k8dash:<versión>`), enumerando los commits mergeados desde `master`
 hacia la rama de publicación desde la release anterior.
 
+## [1.60.0] - 2026-12-03
+
+- Añadida sub-sección para la gestión y administración de cargas de trabajo KEDA, si este está instalado.
+
 ## [1.59.8] - 2026-11-28
 
 - Añadidas configuraciones de permisos de ejemplo para 'IngressClasses' y 'Gateways' en el despliegue en Kubernetes.
