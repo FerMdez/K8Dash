@@ -9,6 +9,10 @@ Cada entrada agrupa los cambios incluidos en una versión (imagen
 `fermdez96/k8dash:<versión>`), enumerando los commits mergeados desde `master`
 hacia la rama de publicación desde la release anterior.
 
+## [1.61.1] - 2026-12-18
+
+- Mejora visual en la interfaz de detalle de una carga de trabajo para añadir mayor visibilidad al namespace correspondiente.
+
 ## [1.61.0] - 2026-12-11
 
 - Añadido nuevo mapa de topología del clúster en la sección de Nodos.
